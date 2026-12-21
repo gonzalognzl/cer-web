@@ -1,0 +1,57 @@
+# Fuentes originales privadas y materiales de trabajo
+/fuentes/
+/borradores/
+/originales/
+/backups/
+/tmp/
+/temp/
+/exports/
+/reports-local/
+
+# Credenciales y archivos locales (el sitio no debe necesitarlos)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.kdbx
+
+# Editores, SO y temporales
+.vscode/
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.log
+
+# Cachés y herramientas de prueba locales
+__pycache__/
+.pytest_cache/
+.coverage
+coverage/
+test-results/
+playwright-report/
+
+# Build y dependencias accidentales (no forman parte del stack)
+node_modules/
+dist/
+build/
+.cache/
+.npm/
+
+# Paquetes de entrega locales solo en la raíz
+/*.zip
+/*.tar.gz
+
+# IMPORTANTE: public/ y sus archivos vendor, fuentes tipográficas,
+# imágenes autorizadas, CSS, JS y descargas publicables SÍ se versionan.
+# No utilizar exclusiones globales de *.pdf, *.webp, *.png, *.svg, *.woff2 o *.min.js.
