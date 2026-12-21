@@ -16,18 +16,21 @@ Identificación: «Biblioteca Central “Prof. Nicolás Matijevic” · Universi
 Reconocimiento: «Con el apoyo de Cultural Emergency Response (CER)».
 
 ### Dirección de arte
-Estética editorial, documental y contemporánea; sobriedad y rigor técnico, sin dramatización de la catástrofe.
-- Azul petróleo #263D43 (primario / encabezados).
-- Verde grisáceo #627D79 (secundario / decoración, comprobar contraste real para texto).
-- Papel #BB956F (acento, evitar texto de bajo contraste).
-- Marfil #F5F2EB (fondos alternativos).
-- Grafito #303330 (texto).
-- Blanco #FFFFFF (superficies y fondos de lectura).
-- Serif editorial para titulares: Source Serif 4 si se dispone de una fuente local con licencia; fallback Georgia o serif del sistema.
-- Sans serif para cuerpo: Source Sans 3 o Inter local con licencia; fallback system-ui, sans-serif.
-- Evitar cargar varias familias o pesos innecesarios. Si no hay recursos tipográficos oficiales/licenciados disponibles, emplear fuentes del sistema.
-- Fotografías con relación de aspecto estable, tratamiento documental, epígrafes cuando aporten información e imágenes que expliquen actividades. Para la maqueta, preferir placeholders neutros de buen aspecto, no fotografías falsas. Sin galerías de stock que puedan confundirse con fotos del rescate.
-- Usar secciones con aire, titulares claros, diagramas sencillos, grillas y tarjetas solo cuando faciliten la lectura.
+La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia institucional. Los seis colores se definen en `:root` de `public/assets/css/site.css`.
+
+| Función | Variable | Color |
+|---|---|---|
+| Títulos e identidad | `--ink` | #203B60 |
+| Enlaces, interacción y foco | `--blue` | #315F91 |
+| Texto | `--text` | #303944 |
+| Bordes y separadores | `--line` | #D6E0EC |
+| Fondos secundarios | `--light` | #EEF3F9 |
+| Fondo principal | `--white` | #FFFFFF |
+
+- Usar `system-ui, sans-serif` en toda la interfaz. Diferenciar niveles con tamaño, peso y espaciado. Reservar cursivas para usos editoriales.
+- Mantener los espacios de fotografías vacíos, con fondo claro, proporción estable y descripción del material pendiente hasta disponer de fotografías documentales autorizadas.
+- Presentar los indicadores sobre fondo claro, con valores y calificadores asociados a sus descripciones, sin iconos.
+- Distinguir accesos de navegación, fichas institucionales y materiales de referencia. Evitar numeraciones decorativas y bloques finales de enlaces sugeridos.
 - Sin carruseles automáticos, parallax, animaciones innecesarias, contadores animados, overlays invasivos ni estética de dashboard.
 
 ### Header, navegación y footer
@@ -114,7 +117,7 @@ El usuario publica exclusivamente `public/`. Las carpetas vacías pueden omitirs
 7. Footer.
 
 ### Páginas internas
-Encabezado breve, bloque introductorio, contenido estructurado con subencabezados, fichas o cronología, fotografía cuando sirva al relato, enlaces reales a secciones relacionadas y pie. No repetir contenidos completos de otra sección. No utilizar una landing única o una SPA.
+Encabezado breve, bloque introductorio, contenido estructurado con subencabezados, fichas o cronología, fotografía cuando sirva al relato, enlaces contextuales pertinentes y pie. No repetir contenidos completos de otra sección. No utilizar una landing única o una SPA.
 
 ### Fichas de buenas prácticas
 Título; problemática; contexto; metodología empleada; materiales y recursos; resultados o aprendizajes; limitaciones y precauciones; documentación relacionada. Usar solo el contenido documentado de cada ficha, y lorem ipsum para los campos aún sin información, evitando convertir el relato en un protocolo prescriptivo. Puede usarse un índice en cada página con enlaces ancla.

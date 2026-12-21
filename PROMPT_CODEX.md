@@ -24,7 +24,7 @@ El directorio `public/` es el producto publicable. CSS de sitio y JS propio sepa
 ## 3. Construcción
 Creá la estructura y páginas definidas en docs/arquitectura.md, incluyendo las cuatro subsecciones de Buenas prácticas, la página 404 y el robots.txt de maqueta. Hacé funcionales todas las rutas de la navegación y los enlaces internos. No generes sitemap, canonical u otras URL absolutas falsas mientras no se confirme el subdominio independiente. Marcá la maqueta noindex, nofollow.
 
-Aplicá fielmente la estética acordada: editorial/documental, sobria y contemporánea; azul petróleo, verde grisáceo, marfil, grafito y acento papel. Titulares serif y texto sans serif, usando fuentes locales licenciadas o del sistema. Utilizá fotografía a gran formato, grillas, cronología y fichas cuando tengan sentido, sin convertirlo en una página genérica de marketing. Priorizar buena jerarquía visual y legibilidad, responsive en desktop, tablet y móvil.
+Aplicá la identidad «Azul profundo» de docs/arquitectura.md. Usá la misma familia system-ui, sans-serif en toda la interfaz. Diferenciá tarjetas de navegación, instituciones y materiales. Presentá los indicadores con tipografía sobre fondo claro. Conservá los enlaces contextuales y evitá bloques de lectura sugerida. Priorizá jerarquía visual y legibilidad en escritorio, tablet y móvil.
 
 El header/navbar y el footer de **cada página** deben incluir los tres placeholders identificados para los logos de:
 1. Biblioteca Central UNS (BC-UNS)
@@ -33,7 +33,7 @@ El header/navbar y el footer de **cada página** deben incluir los tres placehol
 
 No fabriques logotipos ni los descargues de orígenes arbitrarios. Asegurá que puedan sustituirse fácilmente por archivos oficiales manteniendo el diseño y documentá las rutas/nombres de reemplazo.
 
-Usá placeholders fotográficos neutros, con relación de aspecto y etiqueta de qué imagen corresponde incorporar. La maqueta también puede usar stock con licencia verificable almacenado localmente, siempre señalado «Imagen ilustrativa»; preferí placeholders si hay dudas. No utilices imágenes de otras inundaciones como si fueran la de Bahía Blanca ni piezas generadas como fotografías documentales reales. No exponer originales privados, capturas con datos internos ni fotos de los PDF.
+Usá exclusivamente placeholders vacíos de fondo neutro, con relación de aspecto estable y etiqueta de la foto pendiente. No incorporar imágenes de stock ni generadas. Conservar fotografías documentales autorizadas cuando se suministren.
 
 Creá templates de estructura mediante HTML consistente replicado entre páginas; no añadas motores de templates, includes dinámicos ni dependencias de generación. Header, navbar, footer, espaciados, estilos y estados activos homologados. Sin botones sin acción ni enlaces href="#" que simulen funciones. La navegación esencial debe funcionar sin JS.
 
