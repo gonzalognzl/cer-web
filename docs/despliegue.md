@@ -50,7 +50,7 @@ Referencias oficiales: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Heade
 ## Metadatos y checklist editorial previo a publicación
 La maqueta queda marcada como no indexable, con disallow en robots.txt; esto no es una medida de autenticación. Mantenerla local/interna hasta aprobación explícita.
 1. Sustituir lorem ipsum y media placeholders que correspondan a contenido publicable; no ocultarlos para fingir finalización.
-2. Incorporar logos oficiales, autorizaciones de imagen, epígrafes, créditos y licencias.
+2. Revisar el uso de los logos incorporados y completar autorizaciones de imagen, epígrafes, créditos y licencias.
 3. Aprobar cifras, fechas, textos y guías técnicas, con revisión de datos sensibles y documentos internos.
 4. Probar rutas y enlaces externos con datos reales; eliminar los rotos o actualizar. Evitar links a documentos no disponibles.
 5. Confirmar el hostname definitivo del subdominio.

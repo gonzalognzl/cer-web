@@ -34,11 +34,11 @@ La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia ins
 - Sin carruseles automáticos, parallax, animaciones innecesarias, contadores animados, overlays invasivos ni estética de dashboard.
 
 ### Header, navegación y footer
-- Header institucional con tres placeholders distintos para BC-UNS, UNS y CER (no representar sus logos reales sin disponer de archivos oficiales). Incluir los tres también en el footer. Diseño sobrio, jerarquía BC-UNS/UNS responsables y CER claramente identificado como apoyo.
-- Reservar rutas simples bajo `/assets/img/logos/`, documentarlas y mantener texto alternativo descriptivo. Se puede emplear una caja HTML/CSS neutral con texto «Logo BC-UNS», «Logo UNS», «Logo CER»; dejar emplazamiento y rutas de reemplazo documentados. Si se usan archivos de placeholder, no imitar logotipos. Evitar imágenes rotas y conservar proporciones apropiadas.
+- La cabecera y el pie muestran los logos de BC-UNS y UNS como responsables y el de CER como apoyo. En el pie, el crédito figura en el párrafo institucional. Cada logo enlaza al sitio de su institución en la misma pestaña.
+- Usar los PNG suministrados en `/assets/img/` con texto alternativo descriptivo. Conservar las dimensiones intrínsecas en el HTML y la altura automática en CSS para respetar las proporciones institucionales.
 - Enlaces de navegación: Inicio · El proyecto · Buenas prácticas · Cooperación institucional · Jornadas y capacitación · Laboratorio · Recursos.
 - Menú responsive sin depender de JavaScript para ser accesible; marcar página activa con aria-current="page".
-- Footer: identidad, tres placeholders de logo, reconocimiento a CER, acceso a la web de BC, CER y navegación esencial. No inventar datos de contacto ni leyendas legales. Si no se suministra un dato, usar lorem ipsum claramente marcado solo si el bloque es necesario.
+- El pie incluye navegación, crédito institucional con enlaces a BC y CER, tres logos centrados y una fila de licencia CC BY 4.0 con acceso a las condiciones de uso. No inventar datos de contacto ni leyendas legales. Si no se suministra un dato, usar lorem ipsum claramente marcado solo si el bloque es necesario.
 - Breadcrumb en páginas internas cuando aporte orientación. Mantener jerarquía de encabezados y enlace de salto al contenido.
 
 ## Mapa del sitio (primera versión)
@@ -55,6 +55,7 @@ La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia ins
 | /jornadas/ | Jornadas y capacitación |
 | /laboratorio/ | Laboratorio de conservación |
 | /recursos/ | Recursos |
+| /condiciones-de-uso.html | Licencia y condiciones de uso, accesible desde el pie |
 
 Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) con la misma estética y arquitectura, pero en esta maqueta agrupar las fichas por área en sus páginas, usando anclas a IDs estables cuando corresponda; no multiplicar páginas vacías.
 
@@ -72,6 +73,7 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
 │   └── despliegue.md
 └── public/
     ├── index.html
+    ├── condiciones-de-uso.html
     ├── 404.html
     ├── robots.txt
     ├── sitemap.xml (pendiente de dominio definitivo; ver más abajo)
@@ -95,7 +97,10 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
         │   ├── buenas-practicas/
         │   ├── jornadas/
         │   ├── laboratorio/
-        │   └── logos/
+        │   ├── logo_bc.png
+        │   ├── logo_uns.png
+        │   ├── logo-cer.png
+        │   └── logo_cc-by.png
         ├── fonts/ (solo fuentes licenciadas que se utilicen)
         ├── downloads/ (solo materiales públicos disponibles y autorizados)
         └── vendor/bootstrap/
@@ -140,9 +145,9 @@ Título; problemática; contexto; metodología empleada; materiales y recursos; 
 - HTML responsive y accesibilidad objetivo WCAG 2.2 AA, con verificación manual de menú, foco, móvil, navegación por teclado y contraste donde sea posible.
 
 ## Criterios de aceptación de la maqueta
-1. Las once rutas del mapa (más 404) existen y se sirven por HTTP como páginas HTML independientes.
+1. Las doce rutas del mapa (más 404) existen y se sirven por HTTP como páginas HTML independientes.
 2. Bootstrap local (versión fija) y CSS común; ninguna dependencia prohibida.
-3. Identidad editorial consistente; tres placeholders de logos en cabecera y footer de cada página.
+3. Cada página muestra los tres logos en cabecera y pie con sus proporciones originales.
 4. Enlaces, anclas, recursos y rutas locales válidos; no hay archivos JS/CSS o imágenes faltantes. Sin links internos a descargas inexistentes.
 5. Contenido extraído de docs/contenidos.md, ausencia de hechos inventados y faltantes en lorem ipsum reconocible. No mostrar datos internos ni imágenes que sugieran una atribución falsa.
 6. Páginas adaptadas a desktop y móvil; menú utilizable y páginas legibles aun sin JS.

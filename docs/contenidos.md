@@ -26,6 +26,7 @@ Las técnicas descritas corresponden a lo realizado o aprendido en una emergenci
 - [P3] Colección del RID-UNS: https://repositoriodigital.uns.edu.ar/handle/123456789/7457
 - [P4] Playlist institucional de YouTube: https://www.youtube.com/playlist?list=PLdN1CBsrCu80
 - Web general de Biblioteca Central: https://bc.uns.edu.ar/
+- Web de la Universidad Nacional del Sur indicada por el usuario para el logo de la UNS: https://www.uns.edu.ar/
 - [P5] Conferencia del CRPC en Jornadas: https://bc.uns.edu.ar/jornadas.html (programa, 12/03/2026). No confundir enlace de programa con URL de una presentación individual.
 
 Se identificaron 8 registros recientes listados en P3 y 12 videos en P4 al consultar; no usar estos recuentos como resultados oficiales permanentes. La lista podrá cambiar. No afirmar que todas las presentaciones tengan PDF/grabación individual si no se verificó.
@@ -39,7 +40,7 @@ Se identificaron 8 registros recientes listados en P3 y 12 videos en P4 al consu
 - El usuario comunicó que se adquirió un contenedor con fondos CER y se encuentra acondicionándolo. Tratar esto como contexto de planificación de la sección laboratorio (estado: en implementación), no como detalle documental verificado por los PDF; para respetar el criterio de contenido exclusivamente documental, usar el bloque L-01 basado en H/A y conservar los detalles de adquisición y adecuación técnica como pendientes, hasta disponer de texto o evidencia que el usuario autorice a publicar.
 - La web no presenta un plan de emergencias ya validado: tal plan se propone como línea de trabajo en A y R. No identificar un protocolo existente si no se dispone de su versión pública aprobada.
 - Revisar antes de publicar las fechas y estados de actividades durante 2025–2026, en particular la situación del laboratorio. No indicar fechas exactas de proyecto como si estuvieran confirmadas.
-- No copiar fotografías de los PDF, ni descargar imágenes, planillas o documentos de Drive no públicos. El usuario seleccionará fotografías y logos oficiales posteriormente.
+- No copiar fotografías de los PDF, ni descargar imágenes, planillas o documentos de Drive no públicos. El usuario suministró los logos de BC-UNS, UNS y CER. La selección de fotografías queda pendiente.
 
 ---
 
@@ -385,8 +386,12 @@ Estos son **rótulos de materiales propuestos**, no publicaciones disponibles. P
 
 ---
 
+## Licencia y condiciones de uso
+
+El texto del pie y de `/condiciones-de-uso.html` fue suministrado por el usuario. Mantener el alcance y las excepciones allí indicadas. La consulta de [Creative Commons Atribución 4.0 Internacional](https://creativecommons.org/licenses/by/4.0/deed.es) se realiza mediante un enlace externo desde esa página.
+
 ## Lista editorial para la siguiente etapa
-- Logos oficiales y guías de uso de BC-UNS, UNS y CER.
+- Revisar las guías de uso de los logos de BC-UNS, UNS y CER.
 - Fotografías reales autorizadas y sus epígrafes (impacto, intervención, voluntariado, talleres y laboratorio).
 - Cifras consolidadas de resultados con fecha de corte y definiciones.
 - Datos de financiación y fechas verificadas, solo si se autoriza divulgar.

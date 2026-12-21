@@ -1,6 +1,10 @@
 # Historial de cambios
 
 ## [Sin publicar]
+- Se reorganizó el pie común con navegación, crédito institucional, logos y licencia CC BY 4.0. Se incorporó `/condiciones-de-uso.html` con acceso desde el pie de los trece HTML.
+- Los logos de BC-UNS, UNS y CER enlazan a sus sitios institucionales desde la cabecera y el pie de las doce páginas. Cada texto alternativo identifica a la institución por nombre y sigla.
+- Se eliminó de la cabecera y el pie de las doce páginas la leyenda que repetía el nombre incluido en el logo de la Biblioteca Central.
+- Se reemplazaron los marcadores de BC-UNS, UNS y CER en la cabecera y el pie de las doce páginas por los PNG institucionales, con texto alternativo y proporciones originales.
 - Revisión visual «Azul profundo» en las doce páginas. Tipografía del sistema, navegación y tarjetas diferenciadas, indicadores sobre fondo claro y reservas fotográficas vacías.
 - Retiro de la ilustración, los iconos y las secciones finales de lectura sugerida. Se conservaron los enlaces contextuales y el contenido editorial.
 

@@ -37,13 +37,15 @@ Los otros 34 párrafos corresponden a las fichas bajo `/buenas-practicas/`. Cada
 
 ## Identidad, imágenes y gráfico
 
-En cada uno de los doce HTML hay tres cajas de texto `.brand` en la cabecera y tres en el pie. Mantenerlas como contenedores al sustituir sus textos por imágenes oficiales, respetar proporciones, ajustar el borde y fondo provisionales en `site.css` y comprobar las guías de uso. Se prevén los siguientes archivos dentro de `public/assets/img/logos/`.
+Los trece HTML usan los siguientes archivos de `public/assets/img/` en la cabecera y el pie. Queda revisar las guías de uso antes de publicar.
 
-| Caja | Archivo previsto | Texto alternativo de referencia |
+| Enlace institucional | Archivo en uso | Texto alternativo |
 |---|---|---|
-| BC-UNS | `bc-uns.svg` | Biblioteca Central «Prof. Nicolás Matijevic» |
-| UNS | `uns.svg` | Universidad Nacional del Sur |
-| CER | `cer.svg` | Cultural Emergency Response |
+| [BC-UNS](https://bc.uns.edu.ar/) | `logo_bc.png` | Biblioteca Central «Prof. Nicolás Matijevic» (BC-UNS) |
+| [UNS](https://www.uns.edu.ar/) | `logo_uns.png` | Universidad Nacional del Sur (UNS) |
+| [CER](https://www.culturalemergency.org/) | `logo-cer.png` | Cultural Emergency Response (CER) |
+
+La fila de licencia usa `public/assets/img/logo_cc-by.png` y enlaza a `/condiciones-de-uso.html`.
 
 Reservas fotográficas bajo `public/assets/img/`. Las rutas de reemplazo son propuestas. Todos los espacios son recuadros vacíos con texto descriptivo y fondo azul grisáceo claro. Hay **11 ubicaciones**.
 
@@ -71,13 +73,23 @@ En `/buenas-practicas/conservacion-preventiva/#monitoreo`, sustituir `.chart` po
 - Validar hitos de 2025 y 2026, estado del laboratorio, adquisición y adecuación del contenedor, cronograma y alcance de actividades. El formulario CER contiene propuestas. Las fechas y montos financieros requieren respaldo y autorización de divulgación.
 - Verificar los aportes institucionales, en especial Casa K'ojom, y los datos de los talleres. Confirmar fechas, docencia y participación local del intensivo. Distinguir el programa de las jornadas del programa del taller.
 - Revisar técnicas, precauciones y alcance de las pruebas de liofilización. Validar las fichas y el esquema de seguimiento. Anonimizar las plantillas y eliminar enlaces internos antes de ofrecerlas. No convertir planes propuestos en protocolos aprobados.
-- Los ocho destinos externos coinciden con las URL indicadas en la base. Falta comprobar disponibilidad y contenido de BC-UNS, CER, programa, colección RID-UNS, playlist de YouTube, NEDCC, IFLA y Hub.doc. Confirmar enlaces persistentes individuales cuando existan depósitos. Los videos se enlazan mediante la lista general.
+- Los diez destinos externos coinciden con las URL indicadas en la base. Se comprobó el acceso al resumen en español de CC BY 4.0. Falta comprobar disponibilidad y contenido de BC-UNS, UNS, CER, programa, colección RID-UNS, playlist de YouTube, NEDCC, IFLA y Hub.doc. Confirmar enlaces persistentes individuales cuando existan depósitos. Los videos se enlazan mediante la lista general.
 - Acordar licencias, fotografías y marcas. Mantener únicamente el español hasta disponer de traducciones revisadas.
 
 ## Alcance de las pruebas
 
+- Con el pie actualizado y la nueva página de condiciones, se comprobaron los 13 HTML y los recursos locales por HTTP. Se revisaron los 358 enlaces internos, incluidas 36 referencias a anclas, y las 91 imágenes, contando repeticiones. El pie coincide en todas las páginas salvo los atributos de estado activo. Se cotejaron la leyenda de licencia y el cuerpo de la página con el texto suministrado.
+- Chrome cargó las 13 páginas con la CSP prevista y JavaScript desactivado a 13 anchos de 320 a 1440 px. Los logos conservaron sus proporciones, sin desbordamientos, errores de consola ni solicitudes externas. En la portada a 390 y 1440 px se comprobó el foco y la apertura de las condiciones con Tab y Enter.
+
+### Pruebas anteriores al rediseño del pie
+
+- Se comprobaron las direcciones de los 72 enlaces de logos. En la portada a 390 y 1440 px se verificaron el recorrido con Tab, el foco visible y la activación con Enter. La prueba interceptó la navegación antes de salir del sitio local.
+- Tras incorporar los logos, se verificaron en Chrome las doce páginas a 13 anchos de pantalla entre 320 y 1440 px. Las seis imágenes por página se cargaron dentro de sus contenedores y conservaron las proporciones originales. No hubo desbordamiento horizontal, errores de consola ni solicitudes externas.
 - El servidor Python local sirvió las once rutas, `404.html` y todos los activos desde `public/`. Se contrastaron las respuestas con los archivos y se comprobaron 322 enlaces internos contando repeticiones, incluidas 35 referencias a anclas, además de las rutas de recursos, marcas, campos pendientes, metadatos y jerarquía de encabezados.
 - En una segunda prueba local se envió la CSP de [despliegue](despliegue.md) mediante cabecera HTTP. Chrome sin interfaz cargó los doce HTML con JavaScript desactivado a 320, 390, 768, 1024, 1200 y 1440 píxeles. Sin desbordamiento horizontal, solicitudes a terceros, errores de carga ni avisos de consola en las pruebas. Se revisaron capturas de inicio e interiores, foco del menú con Tab y apertura con Enter a 390 px. Se verificó la familia tipográfica calculada de todos los elementos del cuerpo. Las seis combinaciones de texto y fondos dieron contrastes de 5,93:1 a 11,70:1.
+
+### Pendientes antes de publicar
+
 - Falta la auditoría completa WCAG 2.2 AA, incluyendo lector de pantalla, ampliación, espaciado, recorrido exhaustivo por teclado, otros navegadores y dispositivos físicos. Repetir tras cargar los recursos definitivos.
 - Quedan pendientes el subdominio, aprobación editorial y autorización expresa, pruebas de staging y servidor institucional, HTTPS, cabeceras y CSP reales, caché, tipos MIME y respuesta personalizada con estado HTTP 404 para rutas inexistentes. El archivo de error se ensayó directamente con estado 200.
 - Seguir el checklist de [despliegue](despliegue.md). Con dominio y aprobación, definir sitemap, canonical, URL e imagen sociales, revisar robots y retirar las restricciones de indexación solo en páginas aprobadas. Mantener el error 404 fuera del índice.
