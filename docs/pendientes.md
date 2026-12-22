@@ -4,7 +4,7 @@ La maqueta está pendiente de aprobación institucional. Solo se ensayó localme
 
 ## Textos por incorporar
 
-Hay 53 párrafos con `class="content-placeholder"` y `data-placeholder="true"`. Para localizarlos, ejecutar `git grep --no-index -n 'data-placeholder="true"' -- public` desde la raíz. Reemplazar cada párrafo completo con material revisado y quitar la marca al completar el campo. Si se descarta un bloque, revisar el título y los enlaces asociados.
+Hay 53 párrafos con `class="content-placeholder"` y `data-placeholder="true"`. Para localizarlos, ejecutar `git grep --no-index -n 'data-placeholder="true"' -- src/pages` desde la raíz. Reemplazar cada párrafo completo con material revisado y quitar la marca al completar el campo. Si se descarta un bloque, revisar el título y los enlaces asociados.
 
 | Página | Cantidad | Ubicación y contenido requerido |
 |---|---:|---|
@@ -37,7 +37,7 @@ Los otros 34 párrafos corresponden a las fichas bajo `/buenas-practicas/`. Cada
 
 ## Identidad, imágenes y gráfico
 
-Los trece HTML usan los siguientes archivos de `public/assets/img/` en la cabecera y el pie. Queda revisar las guías de uso antes de publicar.
+Los trece HTML usan los siguientes archivos de `src/assets/img/` en la cabecera y el pie. Queda revisar las guías de uso antes de publicar.
 
 | Enlace institucional | Archivo en uso | Texto alternativo |
 |---|---|---|
@@ -45,9 +45,9 @@ Los trece HTML usan los siguientes archivos de `public/assets/img/` en la cabece
 | [UNS](https://www.uns.edu.ar/) | `logo_uns.png` | Universidad Nacional del Sur (UNS) |
 | [CER](https://www.culturalemergency.org/) | `logo-cer.png` | Cultural Emergency Response (CER) |
 
-La fila de licencia usa `public/assets/img/logo_cc-by.png` y enlaza a `/condiciones-de-uso.html`.
+La fila de licencia usa `src/assets/img/logo_cc-by.png` y enlaza a `/condiciones-de-uso.html`.
 
-Reservas fotográficas bajo `public/assets/img/`. Las rutas de reemplazo son propuestas. Todos los espacios son recuadros vacíos con texto descriptivo y fondo azul grisáceo claro. Hay **11 ubicaciones**.
+Reservas fotográficas bajo `src/assets/img/`. Las rutas de reemplazo son propuestas. Todos los espacios son recuadros vacíos con texto descriptivo y fondo azul grisáceo claro. Hay **11 ubicaciones**.
 
 | Página y ubicación | Fotografía autorizada por incorporar | Ruta prevista |
 |---|---|---|
@@ -77,6 +77,14 @@ En `/buenas-practicas/conservacion-preventiva/#monitoreo`, sustituir `.chart` po
 - Acordar licencias, fotografías y marcas. Mantener únicamente el español hasta disponer de traducciones revisadas.
 
 ## Alcance de las pruebas
+
+### Generación con plantillas
+
+- La generación desde cero y las ejecuciones sucesivas reprodujeron los 13 HTML y los 8 recursos byte por byte, incluidos los cambios locales del crédito institucional. Se revisaron los 39 menús, 371 enlaces internos (36 con anclas), 91 imágenes y 26 referencias a hojas de estilo, contando repeticiones.
+- Se probaron fragmentos adicionales, sustitución y desactivación de componentes, errores de configuración, destinos faltantes y preservación de archivos ajenos. Se simuló la correspondencia de rutas entre idiomas en memoria. Solo hay páginas reales en español.
+- Chrome recorrió las 13 páginas con la CSP prevista y JavaScript desactivado a 320, 390, 768, 1200 y 1440 px. Las 36 capturas de control coincidieron antes y después. Se probó el menú móvil por teclado y el acceso a condiciones de uso desde el pie.
+
+### Pruebas del rediseño del pie
 
 - Con el pie actualizado y la nueva página de condiciones, se comprobaron los 13 HTML y los recursos locales por HTTP. Se revisaron los 358 enlaces internos, incluidas 36 referencias a anclas, y las 91 imágenes, contando repeticiones. El pie coincide en todas las páginas salvo los atributos de estado activo. Se cotejaron la leyenda de licencia y el cuerpo de la página con el texto suministrado.
 - Chrome cargó las 13 páginas con la CSP prevista y JavaScript desactivado a 13 anchos de 320 a 1440 px. Los logos conservaron sus proporciones, sin desbordamientos, errores de consola ni solicitudes externas. En la portada a 390 y 1440 px se comprobó el foco y la apertura de las condiciones con Tab y Enter.

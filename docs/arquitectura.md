@@ -16,7 +16,7 @@ Identificación: «Biblioteca Central “Prof. Nicolás Matijevic” · Universi
 Reconocimiento: «Con el apoyo de Cultural Emergency Response (CER)».
 
 ### Dirección de arte
-La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia institucional. Los seis colores se definen en `:root` de `public/assets/css/site.css`.
+La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia institucional. Los seis colores se definen en `:root` de `src/assets/css/site.css`.
 
 | Función | Variable | Color |
 |---|---|---|
@@ -34,11 +34,11 @@ La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia ins
 - Sin carruseles automáticos, parallax, animaciones innecesarias, contadores animados, overlays invasivos ni estética de dashboard.
 
 ### Header, navegación y footer
-- La cabecera y el pie muestran los logos de BC-UNS y UNS como responsables y el de CER como apoyo. En el pie, el crédito figura en el párrafo institucional. Cada logo enlaza al sitio de su institución en la misma pestaña.
+- La cabecera y el pie muestran los logos de BC-UNS y UNS como responsables y el de CER como apoyo. En el pie, el crédito incluye enlaces a BC-UNS, UNS y CER en pestañas nuevas. Cada logo enlaza al sitio de su institución en la misma pestaña.
 - Usar los PNG suministrados en `/assets/img/` con texto alternativo descriptivo. Conservar las dimensiones intrínsecas en el HTML y la altura automática en CSS para respetar las proporciones institucionales.
 - Enlaces de navegación: Inicio · El proyecto · Buenas prácticas · Cooperación institucional · Jornadas y capacitación · Laboratorio · Recursos.
-- Menú responsive sin depender de JavaScript para ser accesible; marcar página activa con aria-current="page".
-- El pie incluye navegación, crédito institucional con enlaces a BC y CER, tres logos centrados y una fila de licencia CC BY 4.0 con acceso a las condiciones de uso. No inventar datos de contacto ni leyendas legales. Si no se suministra un dato, usar lorem ipsum claramente marcado solo si el bloque es necesario.
+- Menú responsive sin depender de JavaScript para ser accesible; marcar la página activa con `aria-current="page"` y la sección de las fichas con `aria-current="true"`. En condiciones de uso se marca solo su enlace en la licencia. En 404 no se marca ninguna opción del menú.
+- El pie incluye navegación, crédito institucional con enlaces a BC, UNS y CER, tres logos centrados y una fila de licencia CC BY 4.0 con acceso a las condiciones de uso. No inventar datos de contacto ni leyendas legales. Si no se suministra un dato, usar lorem ipsum claramente marcado solo si el bloque es necesario.
 - Breadcrumb en páginas internas cuando aporte orientación. Mantener jerarquía de encabezados y enlace de salto al contenido.
 
 ## Mapa del sitio (primera versión)
@@ -70,7 +70,15 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
 ├── docs/
 │   ├── arquitectura.md
 │   ├── contenidos.md
-│   └── despliegue.md
+│   ├── despliegue.md
+│   └── pendientes.md
+├── build.py
+├── src/
+│   ├── templates/ (layout, header, footer, menu y trail)
+│   ├── pages/es/ (mismas rutas HTML que en public/)
+│   ├── i18n/es.json
+│   ├── robots.txt
+│   └── assets/
 └── public/
     ├── index.html
     ├── condiciones-de-uso.html
@@ -109,6 +117,8 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
             └── LICENSE
 ```
 
+La fuente de verdad es `src/`. El generador combina las plantillas compartidas, los textos por idioma y el contenido de cada página mediante `string.Template`. Copia los recursos sin transformaciones. La salida se conserva en Git. Ver el [procedimiento de edición](../README.md).
+
 El usuario publica exclusivamente `public/`. Las carpetas vacías pueden omitirse hasta tener activos; no crear archivos de descarga falsos. Documentar rutas de sustitución de imágenes.
 
 ## Disposición de páginas
@@ -141,7 +151,7 @@ Título; problemática; contexto; metodología empleada; materiales y recursos; 
 - Descargar desde el sitio oficial / release oficial de Bootstrap con herramientas básicas si la red lo permite. No inventar ni sustituir Bootstrap con una implementación propia. Si no hay red, documentar la dependencia pendiente y no hacer fallback a CDN; seguir con lo posible e informar que la comprobación de Bootstrap queda bloqueada.
 - CSS y JS propios externos, sin módulos/compilación. Bootstrap bundle solo si está justificado por componentes; si se incluye, debe ser local y de la misma versión.
 - Navegación y lectura sin JS, y compatibilidad con política CSP restrictiva. No producir errores normales en consola ni solicitudes externas involuntarias.
-- El validador y servidor de desarrollo pueden usar Python estándar como herramientas de prueba, no son dependencias de ejecución ni un build. No añadir herramientas pesadas al proyecto.
+- Usar solo la biblioteca estándar de Python 3 para generar y validar el sitio con `python3 build.py` y para la previsualización local. El servidor de producción sirve archivos estáticos. No añadir herramientas pesadas al proyecto.
 - HTML responsive y accesibilidad objetivo WCAG 2.2 AA, con verificación manual de menú, foco, móvil, navegación por teclado y contraste donde sea posible.
 
 ## Criterios de aceptación de la maqueta

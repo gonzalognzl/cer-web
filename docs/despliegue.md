@@ -1,16 +1,17 @@
 # Despliegue, seguridad y mantenimiento
 
 ## Entorno
-Sitio 100% estático alojado en un subdominio institucional propio, servido por Apache o Nginx. No se conoce aún el hostname definitivo. No hay instalación de aplicación, runtime de aplicación, base de datos, PHP ni build. El único producto desplegable es `public/`.
+Sitio 100% estático alojado en un subdominio institucional propio, servido por Apache o Nginx. No se conoce aún el hostname definitivo. La generación se realiza localmente con Python 3. En producción no hay instalación de aplicación, intérprete, base de datos ni generación de HTML. El único producto desplegable es `public/`.
 
 ## Desarrollo
 Desde la raíz del repositorio:
 
 ```bash
+python3 build.py
 python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Abrir http://localhost:8080. Este servidor no simula todas las cabeceras de producción y no se usará en producción.
+Abrir http://127.0.0.1:8080/. Este servidor no simula todas las cabeceras de producción y no se usará en producción.
 
 ## Publicación (posterior a la aprobación)
 - Configurar un VirtualHost/server block independiente. DocumentRoot/root debe apuntar a una copia del directorio `public/`, no al repositorio completo.
@@ -18,7 +19,7 @@ Abrir http://localhost:8080. Este servidor no simula todas las cabeceras de prod
 - Servir archivos estáticos con index.html por directorio y página 404 personalizada, con estado HTTP 404 para rutas inexistentes. No fallback de SPA ni reescritura a index.html de raíz.
 - Deshabilitar listado de directorios, ejecución de PHP, CGI, SSI u otros intérpretes en el VirtualHost. Sin WebDAV ni endpoint de carga. Permitir GET/HEAD salvo necesidades institucionales justificadas.
 - El usuario del servidor web solo necesita lectura. Mantener permisos mínimos y separación entre identidad de despliegue y lectura del sitio.
-- No subir .git, .env, docs/, fuentes/, material original, archivos de trabajo, claves, backups o paquetes de distribución.
+- No subir `src/`, `build.py`, .git, .env, docs/, fuentes/, material original, archivos de trabajo, claves, backups o paquetes de distribución.
 - Desplegar con copia directa/rsync o el procedimiento institucional, con vista previa de cambios, sin borrar archivos a ciegas. Mantener una revisión versionada para rollback.
 - No se pide que Codex conecte a servidores ni publique en esta entrega.
 
@@ -65,5 +66,5 @@ La maqueta queda marcada como no indexable, con disallow en robots.txt; esto no 
 - Revisar Bootstrap semestralmente y ante vulnerabilidades relevantes: registrar versión instalada, actualizar los archivos precompilados y licencia cuando sea necesario, revisar compatibilidad y CSP. No actualización automática de librerías desde terceros.
 - Revisar enlaces y descargas semestralmente, actualizar si cambian los recursos públicos.
 - Mantener copia versionada del código y activos autorizados. Respaldar los originales y documentos privados según política institucional, fuera del árbol público.
-- Ante cambios de contenido, editar HTML y recursos locales, revisar navegación común, validar enlaces y revisar lista de pendientes.
+- Editar en `src/`, ejecutar `python3 build.py`, validar navegación y enlaces y revisar la lista de pendientes. Mantener `public/` versionado. Controlar los archivos obsoletos antes de desplegar porque el generador no elimina archivos.
 - No añadir CMS, formularios, cookies, analytics, APIs ni búsquedas externas sin evaluar necesidad y aprobar cambio arquitectónico.

@@ -15,14 +15,22 @@ Antes de implementar o cambiar el sitio, leer:
 
 La información del usuario prevalece sobre esta documentación cuando la actualice expresamente. Si dos fuentes se contradicen, no resolver la contradicción mediante suposiciones.
 
+## Generación y edición
+- `src/` es la fuente de verdad. No editar directamente los archivos generados en `public/`. Conservar en Git tanto las fuentes como la salida publicable completa.
+- Para cambios comunes, editar `src/templates/`. Mantener la navegación y los textos de interfaz de cada idioma en `src/i18n/<idioma>.json`. Los tres menús usan la misma definición.
+- Para una página, editar sus metadatos JSON y el HTML en `src/pages/<idioma>/`. La ruta determina el idioma y el estado activo. Usar los fragmentos y excepciones documentados en `README.md` sin repetir la estructura general.
+- Editar recursos en `src/assets/` y las reglas de rastreo en `src/robots.txt`. Mantener allí solo material publicable.
+- Después de cada modificación, ejecutar `python3 build.py`, validar el resultado y revisar el diff de fuentes y salida. Comprobar navegación, anclas, equivalencias entre idiomas si las hay y vistas de escritorio y móvil. Revisar expresamente cualquier salida obsoleta al retirar o mover una fuente. El generador no borra archivos.
+- Estas reglas de generación reemplazan las indicaciones históricas de replicar el HTML manualmente en `PROMPT_CODEX.md`.
+
 ## Reglas técnicas no negociables
 - MPA íntegramente estática. HTML5 semántico, CSS, Bootstrap 5.3.x precompilado y JavaScript vanilla (ES6+).
-- Sin Node.js, npm, TypeScript, React, Vue, Angular, Tailwind, Sass, Vite, Webpack, jQuery, PHP, CMS, backend, base de datos, SSG ni proceso de compilación.
+- Sin Node.js, npm, TypeScript, React, Vue, Angular, Tailwind, Sass, Vite, Webpack, jQuery, PHP, CMS, backend, base de datos ni generadores externos. Solo `build.py` con la biblioteca estándar de Python 3 y `string.Template` para generar el sitio. Sin Python en producción.
 - No incorporar dependencias ajenas a Bootstrap sin autorización expresa.
-- Todo lo publicable bajo `public/`; código fuente = código desplegable. No colocar la documentación, archivos de trabajo, fuentes originales ni secretos dentro de `public/`.
-- Bootstrap oficial: descargar distribución precompilada, fijar versión, conservar licencia y registrar procedencia. No modificar sus archivos. CSS de diseño propio centralizado en `public/assets/css/site.css`. JS propio, si es necesario, en `public/assets/js/site.js`.
+- Publicar únicamente el contenido de `public/`. No colocar la documentación, archivos de trabajo, fuentes originales ni secretos dentro de `public/`.
+- Bootstrap oficial: descargar distribución precompilada, fijar versión, conservar licencia y registrar procedencia. No modificar sus archivos. CSS de diseño propio centralizado en `src/assets/css/site.css`. JS propio, si es necesario, en `src/assets/js/site.js`.
 - Recursos necesarios (CSS, JS, tipografías, imágenes, iconos) locales. No CDN, Google Fonts remoto, servicios de terceros al cargar la página, analítica, cookies propias, almacenamiento local, workers ni trackers.
-- Reutilizar HTML semántico coherente en cabecera, menú y pie. Duplicación moderada de estas estructuras es preferible a un sistema de templates, includes dinámicos o fragmentos cargados por JS.
+- Reutilizar HTML semántico coherente en cabecera, menú y pie. Generar documentos completos e independientes. Sin includes dinámicos ni fragmentos cargados por JS.
 - Usar rutas internas desde la raíz del sitio (`/proyecto/`, `/assets/...`). Cada ruta temática contiene su propio `index.html`. Sin enrutamiento por JS ni rewrite obligatorio.
 - Lectura y navegación funcional sin JS, incluyendo el menú en dispositivos chicos. JS solo para mejorar una experiencia que ya funciona.
 - Diseño responsive, accesible (objetivo WCAG 2.2 AA), idioma español de Argentina, `lang="es-AR"`, texto alternativo, foco visible, navegación por teclado y contraste suficiente.
@@ -37,7 +45,7 @@ La información del usuario prevalece sobre esta documentación cuando la actual
 - No redactar en primera persona como si estuviera la BC emitiendo una recomendación validada. Las técnicas se presentan como relato de experiencia documentada. Las recomendaciones sanitarias, químicas o de intervención que requieran validación experta no deben convertirse en instrucciones.
 - No copiar datos personales, números de documento, mails privados, rutas internas, IDs de ejemplares, enlaces privados, hojas de cálculo internas ni notas operativas. No publicar los PDF originales sin autorización. Utilizar exclusivamente enlaces públicos explícitamente suministrados.
 - No presentar como ejecutadas actividades meramente propuestas en el formulario de aplicación. No usar montos de solicitud ni totales de rescate/intervención contradictorios como resultados oficiales.
-- No generar logos institucionales, ni imitarlos. Crear tres placeholders de texto diferenciados (BC-UNS, UNS, CER) visibles en cabecera/navegación y pie; prever ubicación estable para sustituir después por archivos oficiales.
+- No generar logos institucionales, ni imitarlos. Conservar los logos suministrados de BC-UNS, UNS y CER en cabecera y pie. Si falta una marca, reservar su ubicación con un placeholder de texto diferenciado.
 - No presentar stock ni placeholders como imágenes del acontecimiento. Si se utiliza fotografía de stock, debe tener permiso/licencia verificable, almacenarse localmente y estar etiquetada «Imagen ilustrativa». En esta primera versión, preferir placeholders fotográficos locales, neutros y reemplazables.
 - Reutilizar RID-UNS y YouTube mediante enlaces públicos conocidos; no inventar enlaces permanentes a ítems individuales. No añadir botones de descarga si el archivo todavía no existe.
 - No incorporar contenido en otros idiomas hasta tener traducción revisada. No colocar selector de idioma inoperante.

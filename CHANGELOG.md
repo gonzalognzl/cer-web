@@ -1,6 +1,7 @@
 # Historial de cambios
 
 ## [Sin publicar]
+- Generación estática de las 13 páginas con `python3 build.py` a partir de `src/`. Plantillas compartidas, textos y navegación por idioma, recursos locales y validación de enlaces internos. Se mantiene `public/` versionado.
 - Se reorganizó el pie común con navegación, crédito institucional, logos y licencia CC BY 4.0. Se incorporó `/condiciones-de-uso.html` con acceso desde el pie de los trece HTML.
 - Los logos de BC-UNS, UNS y CER enlazan a sus sitios institucionales desde la cabecera y el pie de las doce páginas. Cada texto alternativo identifica a la institución por nombre y sigla.
 - Se eliminó de la cabecera y el pie de las doce páginas la leyenda que repetía el nombre incluido en el logo de la Biblioteca Central.
