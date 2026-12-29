@@ -33,7 +33,7 @@ La información del usuario prevalece sobre esta documentación cuando la actual
 - Reutilizar HTML semántico coherente en cabecera, menú y pie. Generar documentos completos e independientes. Sin includes dinámicos ni fragmentos cargados por JS.
 - Usar rutas internas desde la raíz del sitio (`/proyecto/`, `/assets/...`). Cada ruta temática contiene su propio `index.html`. Sin enrutamiento por JS ni rewrite obligatorio.
 - Lectura y navegación funcional sin JS, incluyendo el menú en dispositivos chicos. JS solo para mejorar una experiencia que ya funciona.
-- Diseño responsive, accesible (objetivo WCAG 2.2 AA), idioma español de Argentina, `lang="es-AR"`, texto alternativo, foco visible, navegación por teclado y contraste suficiente.
+- Diseño responsive, accesible (objetivo WCAG 2.2 AA), texto alternativo, foco visible, navegación por teclado y contraste suficiente. Mantener español de Argentina (`es-AR`) en la raíz, inglés (`en`) en `/en/` y portugués de Brasil (`pt-BR`) en `/pt/`.
 - Sin scripts, handlers ni estilos inline. Diseñar compatibilidad con la CSP de `docs/despliegue.md`. No debilitarla para habilitar un adorno visual.
 - URLs externas navegables como enlaces normales; no incrustar videos ni documentos de sitios externos en esta etapa. Evitar enlaces rotos, # falsos o botones sin acción.
 
@@ -48,7 +48,7 @@ La información del usuario prevalece sobre esta documentación cuando la actual
 - No generar logos institucionales, ni imitarlos. Conservar los logos suministrados de BC-UNS, UNS y CER en cabecera y pie. Si falta una marca, reservar su ubicación con un placeholder de texto diferenciado.
 - No presentar stock ni placeholders como imágenes del acontecimiento. Si se utiliza fotografía de stock, debe tener permiso/licencia verificable, almacenarse localmente y estar etiquetada «Imagen ilustrativa». En esta primera versión, preferir placeholders fotográficos locales, neutros y reemplazables.
 - Reutilizar RID-UNS y YouTube mediante enlaces públicos conocidos; no inventar enlaces permanentes a ítems individuales. No añadir botones de descarga si el archivo todavía no existe.
-- No incorporar contenido en otros idiomas hasta tener traducción revisada. No colocar selector de idioma inoperante.
+- Para contenido nuevo, incorporar solo traducciones revisadas. Conservar las mismas rutas relativas e identificadores de ancla en los tres idiomas. Escribir los enlaces a páginas en el cuerpo y el menú sin prefijo de idioma. Verificar el selector y los enlaces `hreflang` después de generar.
 
 ## Trabajo en Git y entregas
 - Inspeccionar el árbol y `git status` antes de modificar. Respetar cambios manuales y archivos existentes del usuario.

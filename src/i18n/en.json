@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "site_title": "Saving Memory",
+  "skip": "Skip to content",
+  "support": "With the support of",
+  "main_nav": "Main navigation",
+  "mobile_nav": "Menu",
+  "footer_nav": "Footer navigation",
+  "trail_label": "Breadcrumb",
+  "bc_alt": "Central Library “Prof. Nicolás Matijevic” (BC-UNS)",
+  "uns_alt": "Universidad Nacional del Sur (UNS)",
+  "cer_alt": "Cultural Emergency Response (CER)",
+  "credit_intro": "A project of the",
+  "bc_name": "Central Library “Prof. Nicolás Matijevic”",
+  "credit_uns": "of the",
+  "uns_name": "Universidad Nacional del Sur",
+  "credit_cer": "with the support of",
+  "license_alt": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "license": "Unless otherwise indicated, the original content of the Saving Memory microsite of the Central Library of the Universidad Nacional del Sur is distributed under a Creative Commons Attribution 4.0 International license.",
+  "terms": "Terms of use",
+  "language_nav": "Language",
+  "menu": {
+    "/": "Home",
+    "/proyecto/": "The project",
+    "/buenas-practicas/": "Best practices",
+    "/cooperacion/": "Institutional cooperation",
+    "/jornadas/": "Conference and training",
+    "/laboratorio/": "Laboratory",
+    "/recursos/": "Resources"
+  }
+}

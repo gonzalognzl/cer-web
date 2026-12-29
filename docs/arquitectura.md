@@ -7,7 +7,7 @@ Comunicar el proyecto BC-UNS/CER y su valor como logro de gestión institucional
 - Sitio de memoria y referencia a largo plazo, no blog de noticias ni plataforma dinámica.
 - Solución estática, portable, autocontenida, de mantenimiento mínimo.
 - Dos públicos principales: comunidad universitaria y general; profesionales de bibliotecas, archivos y otras instituciones patrimoniales.
-- Español primero. Ante futura traducción revisada: HTML separado en /en/ y eventualmente /pt/, con hreflang. Sin selector de idiomas hasta contar con páginas reales.
+- Español en la raíz, inglés en `/en/` y portugués de Brasil en `/pt/`. Cada página incluye un selector ES · EN · PT y enlaces `hreflang` a las versiones disponibles de esa misma ruta.
 
 ## Identidad
 Título editorial: **Salvar la memoria** (derivado de «Salvar la memoria después de la inundación», título de la presentación Hub.doc, 12/06/2026).
@@ -56,6 +56,7 @@ La identidad «Azul profundo» prioriza legibilidad, sobriedad y pertenencia ins
 | /laboratorio/ | Laboratorio de conservación |
 | /recursos/ | Recursos |
 | /condiciones-de-uso.html | Licencia y condiciones de uso, accesible desde el pie |
+| /404.html | Página de error |
 
 Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) con la misma estética y arquitectura, pero en esta maqueta agrupar las fichas por área en sus páginas, usando anclas a IDs estables cuando corresponda; no multiplicar páginas vacías.
 
@@ -75,8 +76,8 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
 ├── build.py
 ├── src/
 │   ├── templates/ (layout, header, footer, menu y trail)
-│   ├── pages/es/ (mismas rutas HTML que en public/)
-│   ├── i18n/es.json
+│   ├── pages/{es,en,pt}/ (mismas rutas relativas)
+│   ├── i18n/{es,en,pt}.json
 │   ├── robots.txt
 │   └── assets/
 └── public/
@@ -97,6 +98,8 @@ Se podrán añadir páginas posteriormente (por ejemplo, fichas individuales) co
     ├── jornadas/index.html
     ├── laboratorio/index.html
     ├── recursos/index.html
+    ├── en/ (13 páginas en inglés)
+    ├── pt/ (13 páginas en portugués de Brasil)
     └── assets/
         ├── css/site.css
         ├── js/site.js (solo si es necesario)
@@ -138,7 +141,7 @@ Encabezado breve, bloque introductorio, contenido estructurado con subencabezado
 Título; problemática; contexto; metodología empleada; materiales y recursos; resultados o aprendizajes; limitaciones y precauciones; documentación relacionada. Usar solo el contenido documentado de cada ficha, y lorem ipsum para los campos aún sin información, evitando convertir el relato en un protocolo prescriptivo. Puede usarse un índice en cada página con enlaces ancla.
 
 ## Metadatos, indexación y archivos web
-- Títulos únicos y descripciones basadas en los textos sustentados, UTF-8, lang="es-AR", viewport.
+- Títulos únicos y descripciones basadas en los textos sustentados, UTF-8, `lang` según el idioma (`es-AR`, `en` o `pt-BR`), viewport.
 - Atributos alt (vacío para imágenes decorativas), pies de fotos, enlaces con nombre accesible. Contraste y foco visible. Jerarquía h1-h2-h3 sin saltos injustificados; tablas accesibles y contenedores responsive.
 - HTML estático indexable, sin contenido principal generado dinámicamente.
 - Open Graph si resulta posible con datos reales (sin URL ni imagen absolutas inventadas). No crear canonical, og:url, sitemap público, hreflang ni schema.org con dominio ficticio; documentar su incorporación cuando se confirme el subdominio. Generar si se desea un inventario de rutas interno en docs, no sitemap inválido.
@@ -155,7 +158,7 @@ Título; problemática; contexto; metodología empleada; materiales y recursos; 
 - HTML responsive y accesibilidad objetivo WCAG 2.2 AA, con verificación manual de menú, foco, móvil, navegación por teclado y contraste donde sea posible.
 
 ## Criterios de aceptación de la maqueta
-1. Las doce rutas del mapa (más 404) existen y se sirven por HTTP como páginas HTML independientes.
+1. Las trece rutas del mapa existen en cada idioma y se sirven por HTTP como páginas HTML independientes.
 2. Bootstrap local (versión fija) y CSS común; ninguna dependencia prohibida.
 3. Cada página muestra los tres logos en cabecera y pie con sus proporciones originales.
 4. Enlaces, anclas, recursos y rutas locales válidos; no hay archivos JS/CSS o imágenes faltantes. Sin links internos a descargas inexistentes.

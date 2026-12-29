@@ -2,7 +2,7 @@
 
 Micrositio institucional de memoria y transferencia de conocimientos sobre el rescate, conservación y preservación del patrimonio bibliográfico y documental de la Biblioteca Central «Prof. Nicolás Matijevic» de la Universidad Nacional del Sur, con apoyo de CER, a raíz de la inundación de Bahía Blanca del 7 de marzo de 2025.
 
-**Primera maqueta navegable, sin publicar y pendiente de aprobación.** Las once rutas temáticas, `condiciones-de-uso.html` y `404.html` son páginas HTML independientes en `public/`. Todas llevan `noindex, nofollow` y el rastreo está bloqueado en `robots.txt`. Estos avisos no controlan el acceso.
+**Maqueta navegable, sin publicar y pendiente de aprobación.** Hay 39 documentos HTML independientes en `public/`. Cada idioma incluye once rutas temáticas, `condiciones-de-uso.html` y `404.html`. Todos llevan `noindex, nofollow` y el rastreo está bloqueado en `robots.txt`. Estos avisos no controlan el acceso.
 
 ## Documentación
 | Archivo | Finalidad |
@@ -38,9 +38,9 @@ Abrir http://127.0.0.1:8080/. Recorrer el menú, las fichas y sus anclas con Tab
 
 | Ubicación | Qué editar |
 |---|---|
-| `src/pages/es/` | Un HTML por página, con la misma ruta que en `public/`. |
+| `src/pages/{es,en,pt}/` | Un HTML por página e idioma, con la misma ruta relativa en las tres carpetas. |
 | `src/templates/` | `layout.html` contiene el documento, el head, los recursos comunes y el salto a main. `header.html`, `footer.html`, `menu.html` y `trail.html` definen la interfaz compartida. |
-| `src/i18n/es.json` | Idioma, textos comunes, alternativas de imágenes y menú ordenado por ruta. |
+| `src/i18n/{es,en,pt}.json` | Idioma, textos comunes, alternativas de imágenes y menú ordenado por ruta. |
 | `src/assets/` y `src/robots.txt` | Recursos publicables que se copian sin transformación. |
 | `build.py` | Generación y comprobaciones locales. |
 | `public/` | Salida completa para publicar. No editar directamente. |
@@ -57,7 +57,15 @@ Después del JSON va el HTML interior de `main`. Se pueden reutilizar `$title`, 
 
 Cambiar el HTML común una vez en la plantilla correspondiente. Editar los rótulos y el orden de `menu` en el JSON del idioma. El generador crea los menús de escritorio, móvil y pie con la misma lista. La ruta de la página determina el estado activo y sus antecesores. Las fichas señalan Buenas prácticas como sección. La página de condiciones se marca en la licencia y la 404 deja los menús sin selección.
 
-Por ahora solo existe `es` (`es-AR`) y se publica en la raíz. Cuando haya traducciones revisadas, usar `src/pages/<idioma>/` y `src/i18n/<idioma>.json`. Las demás lenguas se publican bajo `/<idioma>/`. Conservar la ruta relativa de las páginas equivalentes para generar los enlaces de idioma y `hreflang`. El menú usa rutas sin el prefijo de idioma. En el contenido se puede usar `${home}proyecto/` para enlazar dentro del idioma. Verificar que cada destino esté disponible, incluidas la portada y las condiciones de uso.
+| Idioma | Fuentes | Portada local |
+|---|---|---|
+| Español (`es-AR`) | `src/pages/es/` | [Salvar la memoria](http://127.0.0.1:8080/) |
+| Inglés (`en`) | `src/pages/en/` | [Saving Memory](http://127.0.0.1:8080/en/) |
+| Portugués de Brasil (`pt-BR`) | `src/pages/pt/` | [Salvar a memória](http://127.0.0.1:8080/pt/) |
+
+Para editar una página, revisar los metadatos y el cuerpo en cada idioma. Conservar la ruta relativa y los identificadores de ancla. El selector de la cabecera y los enlaces `hreflang` se generan según las versiones disponibles en esa ruta. La clave `language_nav` identifica el selector para lectores de pantalla.
+
+En `menu` y en los enlaces del cuerpo usar rutas sin prefijo de idioma. Por ejemplo, `href="/proyecto/#cronologia"` se genera como `/en/proyecto/#cronologia` en inglés y `/pt/proyecto/#cronologia` en portugués. Las plantillas comunes usan `$home` para la raíz del idioma. Los recursos de `/assets/`, las anclas locales y los enlaces externos se mantienen intactos. Ejecutar `python3 build.py` una vez para los tres idiomas y comprobar el cambio de idioma desde la página editada.
 
 ### Personalizar una página
 

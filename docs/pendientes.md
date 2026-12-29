@@ -4,7 +4,7 @@ La maqueta está pendiente de aprobación institucional. Solo se ensayó localme
 
 ## Textos por incorporar
 
-Hay 53 párrafos con `class="content-placeholder"` y `data-placeholder="true"`. Para localizarlos, ejecutar `git grep --no-index -n 'data-placeholder="true"' -- src/pages` desde la raíz. Reemplazar cada párrafo completo con material revisado y quitar la marca al completar el campo. Si se descarta un bloque, revisar el título y los enlaces asociados.
+Hay 53 párrafos pendientes por idioma, 159 en total, con `class="content-placeholder"` y `data-placeholder="true"`. Para localizarlos, ejecutar `git grep --no-index -n 'data-placeholder="true"' -- src/pages` desde la raíz. El inventario usa las rutas sin prefijo y las cantidades por idioma. Reemplazar cada párrafo completo con material revisado y quitar la marca al completar el campo. Si se descarta un bloque, revisar el título y los enlaces asociados.
 
 | Página | Cantidad | Ubicación y contenido requerido |
 |---|---:|---|
@@ -37,7 +37,7 @@ Los otros 34 párrafos corresponden a las fichas bajo `/buenas-practicas/`. Cada
 
 ## Identidad, imágenes y gráfico
 
-Los trece HTML usan los siguientes archivos de `src/assets/img/` en la cabecera y el pie. Queda revisar las guías de uso antes de publicar.
+Los 39 HTML usan los siguientes archivos de `src/assets/img/` en la cabecera y el pie. La tabla muestra los textos alternativos en español. Queda revisar las guías de uso antes de publicar.
 
 | Enlace institucional | Archivo en uso | Texto alternativo |
 |---|---|---|
@@ -74,14 +74,20 @@ En `/buenas-practicas/conservacion-preventiva/#monitoreo`, sustituir `.chart` po
 - Verificar los aportes institucionales, en especial Casa K'ojom, y los datos de los talleres. Confirmar fechas, docencia y participación local del intensivo. Distinguir el programa de las jornadas del programa del taller.
 - Revisar técnicas, precauciones y alcance de las pruebas de liofilización. Validar las fichas y el esquema de seguimiento. Anonimizar las plantillas y eliminar enlaces internos antes de ofrecerlas. No convertir planes propuestos en protocolos aprobados.
 - Los diez destinos externos coinciden con las URL indicadas en la base. Se comprobó el acceso al resumen en español de CC BY 4.0. Falta comprobar disponibilidad y contenido de BC-UNS, UNS, CER, programa, colección RID-UNS, playlist de YouTube, NEDCC, IFLA y Hub.doc. Confirmar enlaces persistentes individuales cuando existan depósitos. Los videos se enlazan mediante la lista general.
-- Acordar licencias, fotografías y marcas. Mantener únicamente el español hasta disponer de traducciones revisadas.
+- Acordar licencias, fotografías y marcas. Incluir las versiones en inglés y portugués de Brasil en la revisión institucional previa a la publicación.
 
 ## Alcance de las pruebas
 
-### Generación con plantillas
+### Versiones en español, inglés y portugués de Brasil
+
+- Los 298 segmentos del anexo coinciden con las fuentes y las traducciones suministradas. Los 13 HTML en español solo incorporaron el selector y los enlaces de idioma. Dos ejecuciones consecutivas produjeron los mismos 39 HTML y 8 recursos.
+- Se comprobaron las 117 opciones del selector, los enlaces `hreflang`, los 117 menús, las 108 referencias a anclas y los metadatos. Se conservaron los enlaces externos y los marcadores de contenido pendiente.
+- Chrome cargó las 39 páginas por HTTP local con la CSP prevista y JavaScript desactivado a 320, 390, 576, 768, 1199, 1200, 1320 y 1440 px. Sin desbordamiento horizontal, errores de consola ni solicitudes externas. Se probó el selector por teclado en las tres portadas y en Documentación y trazabilidad, además del menú móvil.
+
+### Generación inicial con plantillas en español
 
 - La generación desde cero y las ejecuciones sucesivas reprodujeron los 13 HTML y los 8 recursos byte por byte, incluidos los cambios locales del crédito institucional. Se revisaron los 39 menús, 371 enlaces internos (36 con anclas), 91 imágenes y 26 referencias a hojas de estilo, contando repeticiones.
-- Se probaron fragmentos adicionales, sustitución y desactivación de componentes, errores de configuración, destinos faltantes y preservación de archivos ajenos. Se simuló la correspondencia de rutas entre idiomas en memoria. Solo hay páginas reales en español.
+- Se probaron fragmentos adicionales, sustitución y desactivación de componentes, errores de configuración, destinos faltantes y preservación de archivos ajenos. En esa etapa se simuló la correspondencia de rutas entre idiomas en memoria.
 - Chrome recorrió las 13 páginas con la CSP prevista y JavaScript desactivado a 320, 390, 768, 1200 y 1440 px. Las 36 capturas de control coincidieron antes y después. Se probó el menú móvil por teclado y el acceso a condiciones de uso desde el pie.
 
 ### Pruebas del rediseño del pie

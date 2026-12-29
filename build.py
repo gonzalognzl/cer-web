@@ -16,6 +16,7 @@ PUBLIC = ROOT / "public"
 PAGES = SRC / "pages"
 TEMPLATES = SRC / "templates"
 DEFAULT = "es"
+LANGUAGE_NAMES = {"es": "Español", "en": "English", "pt": "Português (Brasil)"}
 EXTRAS = ("head_extra", "header_extra", "footer_extra")
 
 
@@ -114,10 +115,12 @@ def prefix(code):
     return "" if code == DEFAULT else "/" + code
 
 
+def normalize_route(path):
+    return path[:-len("index.html")] if path.endswith("/index.html") else path
+
+
 def route(path):
-    if path.name == "index.html":
-        return "/" + path.as_posix()[:-len("index.html")]
-    return "/" + path.as_posix()
+    return normalize_route("/" + path.as_posix())
 
 
 def navigation(code, current, menu, values):
@@ -151,14 +154,32 @@ def language_links(code, page, locales):
         lang = labels["lang"]
         url = escape(prefix(other) + route(page))
         alternates.append(f'  <link rel="alternate" hreflang="{lang}" href="{url}">\n')
-        if other != code:
-            links.append(f'<a lang="{lang}" hreflang="{lang}" href="{url}">{lang}</a>')
-    if not links:
+        name = escape(LANGUAGE_NAMES.get(other, lang))
+        active = ' aria-current="true"' if other == code else ""
+        links.append(
+            f'<a lang="{lang}" hreflang="{lang}" href="{url}" '
+            f'aria-label="{name}" title="{name}"{active}>{other.upper()}</a>'
+        )
+    if len(links) < 2:
         return "", ""
-    return "".join(alternates), '  <div class="container">' + " · ".join(links) + "</div>\n"
+    label = locales[code][0]["language_nav"]
+    items = indent(" ·\n".join(links), "  ")
+    selector = f'<div class="languages" role="group" aria-label="{label}">\n{items}\n</div>\n'
+    return "".join(alternates), indent(selector, "      ")
 
 
-def render(code, page, locales):
+def localize_links(body, code, routes):
+    # Solo prefijar rutas de página. Dejar intactos los fragmentos y las consultas.
+    def replace(match):
+        start, path = match.groups()
+        if normalize_route(path) in routes:
+            return start + prefix(code) + path
+        return match.group()
+
+    return re.sub(r"""(<a\b[^>]*?\shref\s*=\s*["'])(/[^"'?#]*)""", replace, body, flags=re.I)
+
+
+def render(code, page, locales, routes):
     path = PAGES / code / page
     meta, body = page_source(path)
     labels, menu = locales[code]
@@ -167,7 +188,7 @@ def render(code, page, locales):
     values["title_suffix"] = escape(meta["title_suffix"]) if "title_suffix" in meta else labels["site_title"]
     navigation(code, route(page), menu, values)
     values["alternates"], values["languages"] = language_links(code, page, locales)
-    values["content"] = indent(substitute(body, values, path), "    ")
+    values["content"] = indent(substitute(localize_links(body, code, routes), values, path), "    ")
     for field in (*EXTRAS, "header", "footer"):
         values[field] = indent(template(meta[field], values), "  ") + "\n" if field in meta else ""
     html = template("layout.html", values) + "\n"
@@ -204,9 +225,7 @@ def validate(pages, assets):
             target = urlsplit(link)
             if target.scheme or target.netloc:
                 continue
-            dest = unquote(target.path) or url
-            if dest.endswith("/index.html"):
-                dest = dest[:-len("index.html")]
+            dest = normalize_route(unquote(target.path) or url)
             if dest in assets:
                 continue
             if dest not in pages:
@@ -251,7 +270,9 @@ def build():
         path = PAGES / DEFAULT / required
         if not path.is_file():
             raise ValueError(f"falta {path}")
-    codes = sorted({path.relative_to(PAGES).parts[0] for path in sources})
+    codes = sorted({path.relative_to(PAGES).parts[0] for path in sources},
+                   key=lambda code: (code != DEFAULT, code))
+    routes = {route(Path(*path.relative_to(PAGES).parts[1:])) for path in sources}
     locales = {code: translations(code) for code in codes}
     assets = static_files()
     files = {Path(url[1:]): path.read_bytes() for url, path in assets.items()}
@@ -263,7 +284,7 @@ def build():
         try:
             if output in files:
                 raise ValueError(f"destino duplicado: {output}")
-            html = render(code, page, locales)
+            html = render(code, page, locales, routes)
             pages[route(output)] = References(html)
             files[output] = html.encode("utf-8")
         except (ValueError, KeyError) as error:

@@ -1,0 +1,31 @@
+{
+  "lang": "pt-BR",
+  "site_title": "Salvar a memória",
+  "skip": "Ir para o conteúdo",
+  "support": "Com o apoio da",
+  "main_nav": "Navegação principal",
+  "mobile_nav": "Menu",
+  "footer_nav": "Navegação do rodapé",
+  "trail_label": "Caminho de navegação",
+  "bc_alt": "Biblioteca Central «Prof. Nicolás Matijevic» (BC-UNS)",
+  "uns_alt": "Universidad Nacional del Sur (UNS)",
+  "cer_alt": "Cultural Emergency Response (CER)",
+  "credit_intro": "Um projeto da",
+  "bc_name": "Biblioteca Central «Prof. Nicolás Matijevic»",
+  "credit_uns": "da",
+  "uns_name": "Universidad Nacional del Sur",
+  "credit_cer": "com o apoio da",
+  "license_alt": "Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)",
+  "license": "Salvo indicação em contrário, os conteúdos próprios do microsite Salvar a memória, da Biblioteca Central da Universidad Nacional del Sur, são distribuídos sob a licença Creative Commons Atribuição 4.0 Internacional.",
+  "terms": "Termos de uso",
+  "language_nav": "Idioma",
+  "menu": {
+    "/": "Início",
+    "/proyecto/": "O projeto",
+    "/buenas-practicas/": "Boas práticas",
+    "/cooperacion/": "Cooperação institucional",
+    "/jornadas/": "Jornadas e capacitação",
+    "/laboratorio/": "Laboratório",
+    "/recursos/": "Recursos"
+  }
+}
